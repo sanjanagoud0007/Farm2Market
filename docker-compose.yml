@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: agro_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=agroconnect
+    volumes:
+      - mongo_data:/data/db
+      - ./backend/docker-init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  mongo_data:
+    driver: local
